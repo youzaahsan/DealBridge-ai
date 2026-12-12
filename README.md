@@ -52,15 +52,15 @@ A few facts that shape how to read the rest of this document:
 
 ## Screenshots
 
-The repository contains one UI image: the hero visual used on the landing page. No captured application screenshots are committed yet.
-
 <div align="center">
 
-<img src="app/static/images/hero_procurement_visual.png" alt="DealBridge AI landing page hero visual" width="720">
+<img src="docs/images/landing-page.jpg" alt="DealBridge AI landing page" width="900">
 
-<sub>Landing page hero visual (<code>app/static/images/hero_procurement_visual.png</code>)</sub>
+<sub>Landing page (<code>docs/images/landing-page.jpg</code>)</sub>
 
 </div>
+
+The illustration on the landing page is also available as a standalone asset at `app/static/images/hero_procurement_visual.png`.
 
 ## Marketplace Workflow
 
@@ -295,6 +295,7 @@ The initial Alembic migration and the ORM models define 24 tables. Notable desig
 ├── alembic/                        # Migration environment and initial schema
 ├── alembic.ini
 ├── docs/                           # Detailed topic documentation (see below)
+│   └── images/                     # README screenshots
 ├── tests/                          # unit, integration, security, e2e
 ├── seed_demo.py                    # Idempotent demo data seeding
 ├── requirements.txt
