@@ -50,15 +50,7 @@ A few facts that shape how to read the rest of this document:
 | Dashboards | Server-rendered buyer, seller, and admin views, plus a combined dashboard with buyer/seller role switching |
 | Protection | bcrypt password hashing, role and ownership checks, private minimum-price redaction, Redis-backed sliding-window rate limiting with in-memory fallback |
 
-## Screenshots
 
-<div align="center">
-
-<img src="docs/images/landing-page.jpg" alt="DealBridge AI landing page" width="900">
-
-<sub>Landing page (<code>docs/images/landing-page.jpg</code>)</sub>
-
-</div>
 
 The illustration on the landing page is also available as a standalone asset at `app/static/images/hero_procurement_visual.png`.
 
