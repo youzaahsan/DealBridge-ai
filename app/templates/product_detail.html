@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.title }} | DealBridge AI{% endblock %}
+
+{% block content %}
+<div id="product-detail-shell" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+            <!-- Left Info / Details -->
+            <div class="product-detail-panel">
+                {% if product.images and product.images|length > 0 %}
+                <div class="mb-6 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 max-h-80 flex items-center justify-center shadow-sm">
+                    <img src="{{ product.images[0].image_url }}" alt="{{ product.title }}" class="product-detail-image w-full h-80 object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                {% endif %}
+
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#2563EB] uppercase">
+                        {{ product.condition }}
+                    </span>
+                    <span class="text-xs text-slate-500 font-medium">&bull; {{ product.category.name if product.category else 'General' }}</span>
+                </div>
+                <h1 class="text-3xl font-extrabold text-[#0F2B5B] tracking-tight mb-2">{{ product.title }}</h1>
+                <div class="text-sm text-slate-500 mb-6">
+                    Location: <span class="font-medium text-slate-700">{{ product.location or 'Nationwide' }}</span>
+                    {% if product.brand %}&bull; Brand: <span class="font-medium text-slate-700">{{ product.brand }}</span>{% endif %}
+                </div>
+
+                <div class="p-5 rounded-2xl bg-[#F8FBFF] border border-slate-100 mb-6">
+                    <span class="text-xs text-slate-400 uppercase font-bold block">Market Listing Price</span>
+                    <div class="text-3xl font-extrabold text-[#0F2B5B]">
+                        PKR {{ "{:,.2f}".format(product.price) }}
+                    </div>
+                    <div class="text-xs text-emerald-600 font-bold mt-1">
+                        Stock Available: {{ product.stock }} units
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="text-xs font-bold text-[#0F2B5B] uppercase tracking-wider mb-2">Description</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ product.description }}</p>
+                </div>
+
+                {% if product.delivery_options %}
+                <div class="mb-6">
+                    <h3 class="text-xs font-bold text-[#0F2B5B] uppercase tracking-wider mb-1">Delivery Options</h3>
+                    <p class="text-sm text-slate-600">{{ product.delivery_options }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Actions / Seller & DealBridge Workflow -->
+            <div class="product-detail-panel border-t md:border-t-0 md:border-l border-slate-100 md:pl-8 flex flex-col justify-between">
+                <div class="bg-blue-50/60 p-6 rounded-2xl border border-blue-100 mb-6">
+                    <h3 class="font-bold text-sm text-[#0F2B5B] mb-1">Want a better price or custom bundle?</h3>
+                    <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+                        Post this as a buyer requirement. Multiple sellers (including this seller) will compete with direct offers!
+                    </p>
+                    <a href="/buyer/create-request?q={{ product.title }}" class="block text-center w-full py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-xs rounded-xl shadow-md shadow-blue-500/20 transition">
+                        Submit Requirement &amp; Get Direct Offers &rarr;
+                    </a>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                    <h4 class="text-xs font-bold text-[#0F2B5B] uppercase tracking-wider mb-2">Seller Information</h4>
+                    <div class="text-base font-bold text-slate-800">
+                        {{ product.seller.profile.full_name if product.seller.profile else 'Verified Seller' }}
+                    </div>
+                    <div class="text-xs text-slate-500 mt-1">
+                        Member since {{ product.seller.created_at.strftime('%B %Y') }}
+                    </div>
+                    {% if product.seller.profile and product.seller.profile.bio %}
+                    <p class="text-xs text-slate-500 mt-2 italic leading-relaxed">
+                        "{{ product.seller.profile.bio }}"
+                    </p>
+                    {% endif %}
+                    <div class="mt-4 pt-4 border-t border-slate-100 text-[11px] text-slate-400 leading-relaxed">
+                        &bull; DealBridge Buyer Protection: All orders protected via deal snapshot, row-level inventory reservations, and escrow moderation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

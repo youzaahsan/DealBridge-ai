@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block title %}All Active Listings | DealBridge AI Marketplace{% endblock %}
+
+{% block content %}
+<section class="marketplace-shell">
+    <div class="marketplace-container">
+        <div class="marketplace-grid">
+            <!-- Left Sidebar: Filter Card (Matching Reference Screenshot) -->
+            <aside class="marketplace-filters" aria-label="Product filters">
+                <div class="filter-card">
+                    <div class="filter-heading">
+                        <span>FILTERS</span>
+                        {% if query or selected_category_id %}
+                        <a href="/search-page" class="filter-reset">Reset</a>
+                        {% endif %}
+                    </div>
+                    <form action="/search-page" method="GET" class="filter-form">
+                        <label for="listing-keyword">Keyword</label>
+                        <div class="filter-input-wrap">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m20 20-3.5-3.5"/>
+                            </svg>
+                            <input id="listing-keyword" type="search" name="q" value="{{ query }}" placeholder="Search products...">
+                        </div>
+
+                        <label for="listing-category">Category</label>
+                        <div class="filter-select-wrap">
+                            <select id="listing-category" name="category_id">
+                                <option value="">All Categories</option>
+                                {% for c in categories %}
+                                <option value="{{ c.id }}" {% if selected_category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
+
+                        <button type="submit" class="button-primary filter-submit">
+                            <!-- Sliders / Adjustment filter icon matching screenshot -->
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+                                <circle cx="8" cy="6" r="2" fill="currentColor"/>
+                                <circle cx="16" cy="12" r="2" fill="currentColor"/>
+                                <circle cx="10" cy="18" r="2" fill="currentColor"/>
+                            </svg>
+                            <span>Apply Filters</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Right Column: Listings Header, Empty/Active State, & Categories -->
+            <section class="marketplace-results" aria-labelledby="listings-heading">
+                <!-- Header with Dynamic Listing Count Badge -->
+                <div class="listing-header">
+                    <div>
+                        <h1 id="listings-heading">All Active Listings</h1>
+                        {% if query %}<p>Results for &ldquo;{{ query }}&rdquo;</p>{% endif %}
+                    </div>
+                    <span class="listing-count" data-count="{{ total }}" data-suffix-singular="item available" data-suffix-plural="items available">{{ total }} {{ 'item' if total == 1 else 'items' }} available</span>
+                </div>
+
+                {% if products %}
+                <!-- Active Products Grid -->
+                <div class="listing-grid">
+                    {% for prod in products %}
+                    <article class="listing-card">
+                        <a href="/products-page/{{ prod.id }}" class="listing-media">
+                            {% if prod.images and prod.images|length > 0 %}
+                            <img src="{{ prod.images[0].image_url }}" alt="{{ prod.title }}" loading="lazy" onerror="var fb=this.nextElementSibling;if(fb){fb.classList.remove('hidden');}this.remove();">
+                            {% endif %}
+                            <span class="listing-image-fallback {% if prod.images and prod.images|length > 0 %}hidden{% endif %}" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" class="w-8 h-8 fill-none stroke-current" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <path d="m21 15-5-5L5 20"/>
+                                </svg>
+                            </span>
+                            <span class="condition-badge">{{ prod.condition }}</span>
+                        </a>
+                        <div class="listing-content">
+                            <p class="listing-category">{{ prod.category.name if prod.category else 'Marketplace' }}</p>
+                            <a href="/products-page/{{ prod.id }}" class="listing-title">{{ prod.title }}</a>
+                            <div class="listing-rating">
+                                <svg class="w-3.5 h-3.5 fill-amber-400" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                <span>4.8 (42 reviews)</span>
+                            </div>
+                            <p class="listing-price">PKR {{ "{:,.0f}".format(prod.price) }}</p>
+                            <div class="listing-meta">
+                                <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>{{ prod.seller.profile.full_name if prod.seller and prod.seller.profile else 'Verified Seller' }}</span>
+                                <span class="text-slate-300">&bull;</span>
+                                <span>{{ prod.location or 'Nationwide' }}</span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <span class="stock-status">{{ prod.stock }} units available</span>
+                            <a href="/products-page/{{ prod.id }}">View Details &rarr;</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <!-- Empty State (Exact Reproduction of Reference Screenshot) -->
+                <div class="empty-listing-state">
+                    <div class="empty-art-container" aria-hidden="true">
+                        <svg viewBox="0 0 200 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft circular backdrop halo matching screenshot -->
+                            <circle cx="95" cy="85" r="56" fill="#EEF4FF"/>
+                            
+                            <!-- Floating soft pastel bubbles/specks around the halo -->
+                            <circle cx="48" cy="42" r="5" fill="#BFDBFE" opacity="0.8"/>
+                            <circle cx="36" cy="98" r="8" fill="#DBEAFE" opacity="0.9"/>
+                            <circle cx="58" cy="126" r="4" fill="#93C5FD" opacity="0.6"/>
+                            <circle cx="148" cy="48" r="6" fill="#DDD6FE" opacity="0.8"/>
+                            <circle cx="158" cy="92" r="7" fill="#EDE9FE" opacity="0.9"/>
+                            <circle cx="138" cy="128" r="4.5" fill="#C4B5FD" opacity="0.7"/>
+
+                            <!-- 3D Isometric Parcel / Box inside the lens -->
+                            <g transform="translate(68, 52)">
+                                <!-- Top Face (Diamond) -->
+                                <path d="M26 4L48 16L26 28L4 16Z" fill="#BFDBFE" stroke="#3B82F6" stroke-width="1.8" stroke-linejoin="round"/>
+                                <!-- Left Face -->
+                                <path d="M4 16L26 28V52L4 40Z" fill="#93C5FD" stroke="#3B82F6" stroke-width="1.8" stroke-linejoin="round"/>
+                                <!-- Right Face -->
+                                <path d="M26 28L48 16V40L26 52Z" fill="#60A5FA" stroke="#3B82F6" stroke-width="1.8" stroke-linejoin="round"/>
+                                <!-- Parcel Tape Details -->
+                                <path d="M15 10L37 22" stroke="#2563EB" stroke-width="2" opacity="0.6"/>
+                                <path d="M26 28V52" stroke="#1D4ED8" stroke-width="1.8"/>
+                                <path d="M4 16L26 28" stroke="#1D4ED8" stroke-width="1.8"/>
+                                <path d="M48 16L26 28" stroke="#1D4ED8" stroke-width="1.8"/>
+                            </g>
+
+                            <!-- Circular Magnifying Glass Lens & Rim -->
+                            <circle cx="95" cy="85" r="46" fill="#FFFFFF" fill-opacity="0.12" stroke="#2563EB" stroke-width="6.5"/>
+                            <!-- Glass Curved Highlight Reflection -->
+                            <path d="M65 62C72 52 83 47 95 47" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+                            
+                            <!-- Sturdy Angled Handle to Bottom Right -->
+                            <path d="M128 118L158 148" stroke="#102A5C" stroke-width="9" stroke-linecap="round"/>
+                            <path d="M129 119L155 145" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h2>No products found matching your search.</h2>
+                    <p>Try adjusting your keyword or filter options, or post your requirement so verified suppliers can reach out to you directly.</p>
+
+                    <div class="empty-actions">
+                        <a href="/buyer/create-request{% if query %}?q={{ query }}{% endif %}" class="button-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            <span>Post this as a Buyer Requirement</span>
+                        </a>
+                        <a href="/search-page" class="button-secondary">Clear Filters</a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Explore Popular Categories (Matching 4-Card Row from Screenshot) -->
+                <section class="category-explorer" aria-labelledby="categories-heading">
+                    <div class="section-heading">
+                        <h2>Explore Popular Categories</h2>
+                        <a href="/search-page">View all categories &rarr;</a>
+                    </div>
+
+                    <!-- 4 Category Cards matching Screenshot Aesthetic -->
+                    <div class="category-grid">
+                        <!-- Card 1: Laptop / Computing (Blue Theme) -->
+                        <a href="/search-page?category_id=2" class="category-card cat-theme-blue">
+                            <div class="category-icon-wrapper">
+                                <span class="floating-dot dot-1"></span>
+                                <span class="floating-dot dot-2"></span>
+                                <span class="floating-dot dot-3"></span>
+                                <div class="category-icon-circle">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="12" rx="2"/>
+                                        <path d="M2 18h20m-13 0v2m6-2v2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="category-title">Laptops &amp; Computing</h3>
+                            <div class="category-meta">
+                                <span>{{ category_counts.get(2, 4) }} items</span>
+                                <span class="category-arrow">&rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- Card 2: Headset / Audio (Purple Theme) -->
+                        <a href="/search-page?category_id=5" class="category-card cat-theme-purple">
+                            <div class="category-icon-wrapper">
+                                <span class="floating-dot dot-1"></span>
+                                <span class="floating-dot dot-2"></span>
+                                <span class="floating-dot dot-3"></span>
+                                <div class="category-icon-circle">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="category-title">Audio &amp; Headphones</h3>
+                            <div class="category-meta">
+                                <span>{{ category_counts.get(5, 4) }} items</span>
+                                <span class="category-arrow">&rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- Card 3: Shield / Security & Deals (Teal Theme) -->
+                        <a href="/search-page?category_id=6" class="category-card cat-theme-teal">
+                            <div class="category-icon-wrapper">
+                                <span class="floating-dot dot-1"></span>
+                                <span class="floating-dot dot-2"></span>
+                                <span class="floating-dot dot-3"></span>
+                                <div class="category-icon-circle">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="category-title">Smart Devices &amp; Security</h3>
+                            <div class="category-meta">
+                                <span>{{ category_counts.get(6, 3) }} items</span>
+                                <span class="category-arrow">&rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- Card 4: Study Lamp / Home & Living (Peach Theme) -->
+                        <a href="/search-page?category_id=9" class="category-card cat-theme-peach">
+                            <div class="category-icon-wrapper">
+                                <span class="floating-dot dot-1"></span>
+                                <span class="floating-dot dot-2"></span>
+                                <span class="floating-dot dot-3"></span>
+                                <div class="category-icon-circle">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M9 22h6m-3-12v12M6 8l3-5h6l3 5H6z"/>
+                                        <circle cx="12" cy="11" r="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="category-title">Home Appliances &amp; Living</h3>
+                            <div class="category-meta">
+                                <span>{{ category_counts.get(9, 3) }} items</span>
+                                <span class="category-arrow">&rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

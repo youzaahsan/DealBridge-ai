@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Post Buyer Requirement | DealBridge AI{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div class="mb-6">
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Step 1: Express Need</span>
+            <h1 class="text-2xl font-bold text-slate-900 mt-1">Post a Smart Buyer Requirement</h1>
+            <p class="text-xs text-slate-500 mt-1">
+                Describe the item you are looking for in natural language. Our system structures it and notifies matching sellers.
+            </p>
+        </div>
+
+        <form id="request-form" class="space-y-6">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                    Describe your requirement in detail *
+                </label>
+                <textarea
+                    id="original_request"
+                    rows="4"
+                    required
+                    class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. I need an iPhone 15, preferably 256GB, new or excellent condition, budget around PKR 250,000, preferably from Karachi."
+                ></textarea>
+                <div class="flex justify-end mt-2">
+                    <button type="button" id="btn-parse-ai" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                        <span>✨ Parse with AI / Rule Engine</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Structured Fields (Can be auto-filled by AI) -->
+            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-4">
+                <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Structured Requirements (Auto-detected or manually adjusted)
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Title / Headline</label>
+                        <input type="text" id="req_title" placeholder="e.g. iPhone 15 256GB" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Max Budget (PKR) *</label>
+                        <input type="number" id="max_budget" required placeholder="e.g. 250000" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Preferred Condition</label>
+                        <select id="condition" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                            <option value="new">Brand New</option>
+                            <option value="used">Used / Pre-Owned</option>
+                            <option value="refurbished">Refurbished</option>
+                            <option value="open_box">Open Box</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">City / Location</label>
+                        <input type="text" id="req_location" placeholder="e.g. Karachi" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl shadow-md transition">
+                Post Requirement & Trigger Seller Matching
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Check URL query param for prepopulating
+const urlParams = new URLSearchParams(window.location.search);
+const initialQ = urlParams.get('q');
+if (initialQ) {
+    document.getElementById('original_request').value = initialQ;
+}
+
+// AI Parse helper
+document.getElementById('btn-parse-ai').addEventListener('click', async () => {
+    const text = document.getElementById('original_request').value;
+    if (!text) return;
+    try {
+        const res = await fetch('/ai/analyze-requirement', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ text })
+        });
+        if (res.ok) {
+            const data = await res.json();
+            if (data.brand || data.category) {
+                document.getElementById('req_title').value = `${data.brand || ''} ${data.model || data.category || ''}`.trim();
+            }
+            if (data.max_budget) {
+                document.getElementById('max_budget').value = data.max_budget;
+            }
+            if (data.condition) {
+                document.getElementById('condition').value = data.condition;
+            }
+            if (data.location) {
+                document.getElementById('req_location').value = data.location;
+            }
+        }
+    } catch (err) {
+        console.error('AI parse error:', err);
+    }
+});
+
+document.getElementById('request-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const original_request = document.getElementById('original_request').value;
+    const title = document.getElementById('req_title').value || undefined;
+    const max_budget = parseFloat(document.getElementById('max_budget').value) || undefined;
+    const condition = document.getElementById('condition').value;
+    const location = document.getElementById('req_location').value || undefined;
+
+    try {
+        const res = await fetch('/buyer-requests', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ original_request, title, max_budget, condition, location })
+        });
+        if (res.ok) {
+            window.location.href = '/buyer/dashboard';
+        } else {
+            const data = await res.json();
+            alert(data.detail || 'Error posting requirement');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+});
+</script>
+{% endblock %}

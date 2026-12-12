@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Deal Snapshot #{{ deal.id }} | DealBridge AI{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+                <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Verified Deal Snapshot</span>
+                <h1 class="text-2xl font-bold text-slate-900 mt-1">Deal #{{ deal.id }}</h1>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-50 text-emerald-700">
+                {{ deal.status }}
+            </span>
+        </div>
+
+        <!-- Snapshot Financial Details -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 mb-6 space-y-3 text-xs">
+            <div class="flex justify-between text-sm font-bold text-slate-800">
+                <span>Product</span>
+                <span>{{ deal.product_title }}</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+                <span>Quantity</span>
+                <span>{{ deal.quantity }}</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+                <span>Agreed Unit Price</span>
+                <span>PKR {{ "{:,.2f}".format(deal.unit_price) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+                <span>Delivery Cost</span>
+                <span>PKR {{ "{:,.2f}".format(deal.delivery_cost) }}</span>
+            </div>
+            <div class="border-t border-slate-200 pt-2 flex justify-between font-bold text-slate-900 text-sm">
+                <span>Gross Deal Total</span>
+                <span>PKR {{ "{:,.2f}".format(deal.total_amount) }}</span>
+            </div>
+            <div class="border-t border-slate-200 pt-2 flex justify-between text-slate-500 text-[11px]">
+                <span>Marketplace Commission ({{ (deal.commission_rate * 100)|round(1) }}%)</span>
+                <span>PKR {{ "{:,.2f}".format(deal.commission_amount) }}</span>
+            </div>
+            <div class="flex justify-between text-slate-500 text-[11px]">
+                <span>Seller Net Payout</span>
+                <span>PKR {{ "{:,.2f}".format(deal.seller_payout_amount) }}</span>
+            </div>
+        </div>
+
+        {% if deal.order %}
+        <div class="p-4 bg-indigo-50 border border-indigo-200 rounded-xl text-center">
+            <p class="text-xs text-indigo-900 font-semibold mb-2">An order has already been placed for this deal.</p>
+            <a href="/orders-page/{{ deal.order.id }}" class="inline-block px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-lg shadow-sm">
+                View Order #{{ deal.order.order_number }}
+            </a>
+        </div>
+        {% else %}
+        <!-- Create Order Form -->
+        <h3 class="text-sm font-bold uppercase text-slate-800 mb-3">Shipping & Order Confirmation</h3>
+        <form id="order-form" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Shipping Address *</label>
+                <textarea id="shipping_address" rows="2" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="Full street address, house/apartment number..."></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">City</label>
+                    <input type="text" id="shipping_city" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="e.g. Karachi">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Contact Phone *</label>
+                    <input type="text" id="contact_phone" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="e.g. +92 300 1234567">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition">
+                Confirm & Create Order (Locks Inventory)
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('order-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const shipping_address = document.getElementById('shipping_address').value;
+    const shipping_city = document.getElementById('shipping_city').value;
+    const contact_phone = document.getElementById('contact_phone').value;
+    const idempotency_key = 'order-deal-{{ deal.id }}-' + Date.now();
+
+    try {
+        const res = await fetch('/orders', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                deal_id: {{ deal.id }},
+                shipping_address,
+                shipping_city,
+                contact_phone,
+                idempotency_key
+            })
+        });
+        if (res.ok) {
+            const order = await res.json();
+            window.location.href = `/orders-page/${order.id}`;
+        } else {
+            const d = await res.json();
+            alert(d.detail || 'Could not place order');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+});
+</script>
+{% endblock %}

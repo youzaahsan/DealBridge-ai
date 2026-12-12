@@ -1,0 +1,8 @@
+2026-12-09 17:33:53,721 [INFO] dealbridge: Initializing DealBridge AI platform...
+2026-12-09 17:33:54,169 [INFO] dealbridge: Marketplace categories checked and seeded.
+2026-12-09 17:33:55,066 [INFO] dealbridge.seed: Demo marketplace products checked: 0 new products seeded.
+2026-12-09 17:33:55,072 [INFO] dealbridge: Demo marketplace products checked and seeded.
+INFO:     127.0.0.1:4512 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4512 - "GET /static/css/dealbridge.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4511 - "GET /static/images/hero_procurement_visual.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:4511 - "GET /favicon.ico HTTP/1.1" 404 Not Found

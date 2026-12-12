@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.order_number }} | DealBridge AI{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 border-b border-slate-100 pb-4">
+            <div>
+                <span class="text-xs font-bold text-slate-400 uppercase">Order Details</span>
+                <h1 class="text-xl font-extrabold text-slate-900 mt-0.5">Order #{{ order.order_number }}</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-indigo-50 text-indigo-700">
+                    {{ order.status }}
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 mb-6 bg-slate-50 p-4 rounded-xl">
+            <div>
+                <span class="font-bold text-slate-800">Total Amount:</span> PKR {{ "{:,.2f}".format(order.total_amount) }}<br/>
+                <span class="font-bold text-slate-800">Placed On:</span> {{ order.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </div>
+            <div>
+                <span class="font-bold text-slate-800">Shipping To:</span> {{ order.shipping_city or 'Pakistan' }}<br/>
+                <span class="text-slate-500">{{ order.shipping_address }}</span>
+            </div>
+            <div>
+                <span class="font-bold text-slate-800">Contact:</span> {{ order.contact_phone or 'N/A' }}<br/>
+                <span class="font-bold text-slate-800">Delivery Status:</span> <span class="capitalize">{{ order.delivery.status if order.delivery else 'Pending' }}</span>
+            </div>
+        </div>
+
+        <!-- Order Items -->
+        <h3 class="text-xs font-bold uppercase text-slate-700 mb-2">Ordered Items</h3>
+        <div class="border border-slate-200 rounded-xl overflow-hidden mb-6">
+            <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-700 font-semibold border-b border-slate-200">
+                    <tr>
+                        <th class="p-3">Item</th>
+                        <th class="p-3">Quantity</th>
+                        <th class="p-3">Unit Price</th>
+                        <th class="p-3">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for it in order.items %}
+                    <tr>
+                        <td class="p-3 font-semibold text-slate-900">{{ it.product_title }}</td>
+                        <td class="p-3">{{ it.quantity }}</td>
+                        <td class="p-3 font-mono">PKR {{ "{:,.2f}".format(it.unit_price) }}</td>
+                        <td class="p-3 font-bold font-mono text-slate-900">PKR {{ "{:,.2f}".format(it.subtotal) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 mb-6">
+            <h3 class="text-xs font-bold uppercase text-slate-800 mb-2">Payment Information</h3>
+            {% if order.payment %}
+            <div class="text-xs text-slate-600 space-y-1">
+                <div>Method: <strong class="uppercase">{{ order.payment.payment_method }}</strong></div>
+                <div>Status: <span class="px-2 py-0.5 rounded font-bold uppercase text-[10px] bg-emerald-100 text-emerald-800">{{ order.payment.status }}</span></div>
+                {% if order.payment.transaction_reference %}
+                <div>Ref: <span class="font-mono">{{ order.payment.transaction_reference }}</span></div>
+                {% endif %}
+            </div>
+            {% else %}
+            <p class="text-xs text-slate-500 mb-3">No payment record found. Select payment method:</p>
+            <div class="flex gap-2">
+                <button onclick="recordPayment('cod')" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs rounded-lg">
+                    Cash on Delivery (COD)
+                </button>
+                <button onclick="recordPayment('bank_transfer')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg">
+                    Manual Bank Transfer
+                </button>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Delivery Status update for seller or completion -->
+        {% if user.id == order.seller_id and order.status != 'completed' %}
+        <div class="p-5 rounded-xl bg-indigo-50/60 border border-indigo-100 mb-6">
+            <h3 class="text-xs font-bold uppercase text-indigo-900 mb-2">Seller Order Management</h3>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="updateOrderStatus('processing')" class="px-3 py-1.5 bg-indigo-600 text-white font-semibold text-xs rounded-md">Mark Processing</button>
+                <button onclick="updateOrderStatus('shipped')" class="px-3 py-1.5 bg-indigo-600 text-white font-semibold text-xs rounded-md">Mark Shipped</button>
+                <button onclick="updateOrderStatus('delivered')" class="px-3 py-1.5 bg-emerald-600 text-white font-semibold text-xs rounded-md">Mark Delivered</button>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Reviews / Disputes if Delivered or Completed -->
+        {% if order.status in ['delivered', 'completed'] %}
+        <div class="border-t border-slate-200 pt-6">
+            <h3 class="text-xs font-bold uppercase text-slate-800 mb-3">Leave a Transaction Review</h3>
+            <form id="review-form" class="space-y-3 max-w-lg">
+                <div class="flex items-center gap-2">
+                    <label class="text-xs font-semibold text-slate-700">Rating:</label>
+                    <select id="review_rating" class="px-3 py-1 border border-slate-300 rounded text-xs font-bold">
+                        <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 - Good)</option>
+                        <option value="3">⭐⭐⭐ (3 - Average)</option>
+                        <option value="2">⭐⭐ (2 - Poor)</option>
+                        <option value="1">⭐ (1 - Terrible)</option>
+                    </select>
+                </div>
+                <div>
+                    <textarea id="review_comment" rows="2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="Share your experience with this seller..."></textarea>
+                </div>
+                <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg">
+                    Submit Review
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- Dispute Option -->
+        <div class="mt-8 border-t border-slate-100 pt-4 text-right">
+            <button onclick="openDisputeModal()" class="text-xs text-rose-600 hover:text-rose-800 font-semibold underline">
+                Have an issue with this order? Open a Dispute
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Dispute Modal -->
+<div id="dispute-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+        <h3 class="text-base font-bold text-slate-900 mb-1">Open Dispute</h3>
+        <p class="text-xs text-slate-500 mb-4">Our admin moderation team will review this transaction.</p>
+        <form id="dispute-form" class="space-y-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Reason</label>
+                <input type="text" id="dispute_reason" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="e.g. Item not received, damaged, or wrong specs">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Detailed Description</label>
+                <textarea id="dispute_desc" rows="3" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs" placeholder="Explain the problem clearly..."></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeDisputeModal()" class="px-3 py-1.5 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg">Cancel</button>
+                <button type="submit" class="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg">Submit Dispute</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function recordPayment(method) {
+    try {
+        const res = await fetch('/payments', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                order_id: {{ order.id }},
+                payment_method: method,
+                idempotency_key: 'pay-ord-{{ order.id }}-' + Date.now()
+            })
+        });
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            const d = await res.json();
+            alert(d.detail || 'Payment record failed');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+}
+
+async function updateOrderStatus(newStatus) {
+    try {
+        const res = await fetch('/orders/{{ order.id }}/status', {
+            method: 'PATCH',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) {
+            window.location.reload();
+        } else {
+            const d = await res.json();
+            alert(d.detail || 'Status transition failed');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+}
+
+document.getElementById('review-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rating = parseInt(document.getElementById('review_rating').value);
+    const comment = document.getElementById('review_comment').value;
+    try {
+        const res = await fetch('/reviews', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ order_id: {{ order.id }}, rating, comment })
+        });
+        if (res.ok) {
+            alert('Review submitted! Thank you.');
+            window.location.reload();
+        } else {
+            const d = await res.json();
+            alert(d.detail || 'Review submission failed');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+});
+
+function openDisputeModal() { document.getElementById('dispute-modal').classList.remove('hidden'); }
+function closeDisputeModal() { document.getElementById('dispute-modal').classList.add('hidden'); }
+
+document.getElementById('dispute-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const reason = document.getElementById('dispute_reason').value;
+    const description = document.getElementById('dispute_desc').value;
+    try {
+        const res = await fetch('/disputes', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ order_id: {{ order.id }}, reason, description })
+        });
+        if (res.ok) {
+            alert('Dispute recorded. Our admin team will investigate.');
+            closeDisputeModal();
+            window.location.reload();
+        } else {
+            const d = await res.json();
+            alert(d.detail || 'Could not record dispute');
+        }
+    } catch (err) {
+        alert('Network error');
+    }
+});
+</script>
+{% endblock %}

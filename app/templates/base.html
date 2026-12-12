@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DealBridge AI is an AI-powered marketplace platform designed to connect customers and businesses through intelligent technology for trusted transactions.">
+    <meta name="author" content="Youza Ahsan">
+    <title>{% block title %}DealBridge AI | AI-Powered Global Procurement &amp; Marketplace Platform{% endblock %}</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2B5B',
+                            dark: '#0A1C3C',
+                            light: '#1A3F7A'
+                        },
+                        brand: {
+                            50: '#F0F6FF',
+                            100: '#E0EDFD',
+                            200: '#BAE6FD',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            900: '#0F2B5B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/dealbridge.css">
+</head>
+<body class="bg-[#F7FAFF] text-[#102A5C] min-h-screen flex flex-col font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+    <!-- Navbar (Exact SaaS layout matching Reference Screenshot) -->
+    <header class="bg-white border-b border-[#DCE7F5] sticky top-0 z-50 transition-all duration-200 shadow-[0_2px_12px_rgba(16,42,92,0.03)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between">
+            <!-- Brand & Navigation -->
+            <div class="flex items-center space-x-8 lg:space-x-10">
+                <a href="/" class="flex items-center space-x-2.5 group">
+                    <!-- Modern DealBridge Logo Mark matching Screenshot -->
+                    <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm shadow-blue-500/25 group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl md:text-[22px] font-extrabold tracking-tight text-[#102A5C]">
+                        DealBridge <span class="text-[#2563EB]">AI</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links with Dropdown Chevrons matching Screenshot -->
+                <nav class="hidden lg:flex items-center space-x-6 text-[14px] font-semibold text-slate-700">
+                    {% if user %}
+                    <a href="/dashboard" class="flex items-center gap-1.5 font-bold text-[#102A5C] hover:text-[#2563EB] transition-colors py-2">
+                        <svg class="w-4 h-4 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                    {% endif %}
+                    <!-- Products -->
+                    <div class="relative group">
+                        <a href="/search-page" class="flex items-center gap-1 hover:text-[#2563EB] transition-colors py-2 focus:outline-none">
+                            <span>Products</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-xl border border-[#DCE7F5] py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                            <a href="/search-page" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">All Active Listings</a>
+                            <a href="/search-page?category_id=1" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Smartphones &amp; Tech</a>
+                            <a href="/search-page?category_id=2" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Laptops &amp; Computing</a>
+                            <a href="/search-page" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Explore Categories</a>
+                        </div>
+                    </div>
+
+                    <!-- Buyers -->
+                    <div class="relative group">
+                        <a href="/buyer/create-request" class="flex items-center gap-1 hover:text-[#2563EB] transition-colors py-2 focus:outline-none">
+                            <span>Buyers</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-xl border border-[#DCE7F5] py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                            <a href="/buyer/create-request" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Post Requirement</a>
+                            <a href="/dashboard?role=buyer" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Buyer Workspace (Dashboard)</a>
+                            <a href="/#ai-requirement" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">AI RFQ Matching</a>
+                        </div>
+                    </div>
+
+                    <!-- Sellers -->
+                    <div class="relative group">
+                        <a href="/seller/dashboard" class="flex items-center gap-1 hover:text-[#2563EB] transition-colors py-2 focus:outline-none">
+                            <span>Sellers</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-xl border border-[#DCE7F5] py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                            <a href="/dashboard?role=seller" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Seller Hub (Dashboard)</a>
+                            <a href="/seller/add-product" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">List Product</a>
+                            <a href="/seller/dashboard" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Open RFQ Demands</a>
+                        </div>
+                    </div>
+
+                    <!-- Resources -->
+                    <div class="relative group">
+                        <a href="#resources" class="flex items-center gap-1 hover:text-[#2563EB] transition-colors py-2 focus:outline-none">
+                            <span>Resources</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-xl border border-[#DCE7F5] py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                            <a href="/#how-it-works" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">AI Matching Engine</a>
+                            <a href="/#trust" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Escrow &amp; Security</a>
+                            <a href="/search-page" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Help Center</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Company -->
+                    <div class="relative group">
+                        <button type="button" class="flex items-center gap-1 hover:text-[#2563EB] transition-colors py-2 focus:outline-none">
+                            <span>Company</span>
+                            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] group-hover:rotate-180 transition-transform duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-2xl shadow-xl border border-[#DCE7F5] py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                            <a href="#about" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">About DealBridge</a>
+                            <a href="#how-it-works" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">AI Matching Engine</a>
+                            <a href="#trust" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Trust &amp; Escrow Security</a>
+                            <a href="#contact" class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Contact Support</a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Right Action Buttons matching Screenshot -->
+            <div class="flex items-center space-x-3.5">
+                {% if user %}
+                    <div class="hidden sm:flex items-center space-x-2">
+                        <a href="/dashboard" class="text-xs font-bold px-4 py-2 rounded-full bg-[#102A5C] hover:bg-[#0A1C3C] text-white shadow-sm hover:shadow transition flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="/buyer/dashboard" class="text-xs font-bold px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-[#102A5C] transition">
+                            Buyer Desk
+                        </a>
+                        <a href="/seller/dashboard" class="text-xs font-bold px-3 py-2 rounded-full bg-blue-50 hover:bg-blue-100 text-[#2563EB] transition">
+                            Seller Hub
+                        </a>
+                        {% if user.is_admin %}
+                            <a href="/admin/dashboard" class="text-xs font-bold px-3 py-2 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 transition">
+                                Admin
+                            </a>
+                        {% endif %}
+                        <div class="text-xs font-semibold text-slate-600 border-l border-slate-200 pl-2.5">
+                            <span class="block text-[#102A5C] font-bold truncate max-w-[120px]">{{ user.profile.full_name if user.profile else user.email }}</span>
+                        </div>
+                        <button onclick="handleLogout()" class="text-xs text-rose-600 hover:text-rose-800 font-bold pl-1 transition">
+                            Logout
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="hidden sm:flex items-center space-x-3.5">
+                        <a href="/login" class="text-[14px] font-semibold text-[#102A5C] hover:text-[#2563EB] px-2 py-2 transition">
+                            Sign In
+                        </a>
+                        <button onclick="openDemoModal()" class="text-[14px] font-semibold text-[#102A5C] bg-white hover:bg-slate-50 border border-slate-300 px-5 py-2 rounded-full shadow-sm hover:shadow transition">
+                            Request a Demo
+                        </button>
+                        <a href="/register" class="text-[14px] font-semibold text-white bg-[#102A5C] hover:bg-[#0A1C3C] px-5 py-2 rounded-full shadow-sm hover:shadow transition">
+                            Sign Up
+                        </a>
+                    </div>
+                {% endif %}
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
+            <div class="space-y-1">
+                <a href="/search-page" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Products</a>
+                <a href="/buyer/create-request" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Buyers</a>
+                <a href="/seller/dashboard" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Sellers</a>
+                <a href="#resources" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">Resources</a>
+                <a href="#about" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#2563EB]">About DealBridge</a>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                {% if user %}
+                    <a href="/dashboard" class="text-center py-2.5 rounded-full text-xs font-bold bg-[#102A5C] text-white">Dashboard</a>
+                    <a href="/buyer/dashboard" class="text-center py-2.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">Buyer Desk</a>
+                    <a href="/seller/dashboard" class="text-center py-2.5 rounded-full text-xs font-bold bg-blue-50 text-[#2563EB]">Seller Hub</a>
+                    {% if user.is_admin %}
+                        <a href="/admin/dashboard" class="text-center py-2.5 rounded-full text-xs font-bold bg-amber-50 text-amber-900">Admin Dashboard</a>
+                    {% endif %}
+                    <button onclick="handleLogout()" class="w-full text-center py-2 text-xs font-bold text-rose-600">Logout</button>
+                {% else %}
+                    <a href="/login" class="text-center py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-800 hover:bg-slate-50">Sign In</a>
+                    <button onclick="openDemoModal()" class="w-full text-center py-2.5 rounded-full text-sm font-semibold bg-slate-50 border border-slate-300 text-slate-800">Request a Demo</button>
+                    <a href="/register" class="text-center py-2.5 rounded-full text-sm font-semibold bg-[#0F2B5B] text-white">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Demo Modal Dialog -->
+    <div id="demo-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeDemoModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#2563EB] flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F2B5B]">Experience DealBridge AI</h3>
+            <p class="text-xs text-slate-500 mt-1.5">See how our intelligent RFQ matching engine saves procurement teams over 40% on sourcing cycles.</p>
+            
+            <form onsubmit="handleDemoSubmit(event)" class="mt-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email</label>
+                    <input type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" id="demo-email">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Company / Organization</label>
+                    <input type="text" required placeholder="Your Company Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" id="demo-company">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition">
+                    Schedule Personalized Walkthrough &rarr;
+                </button>
+            </form>
+            <div id="demo-success" class="hidden mt-4 p-3 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-medium text-center">
+                Thank you! Our procurement specialist will contact you within 2 hours.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Matching Reference Screenshot Exactly) -->
+    <footer id="site-footer" class="relative bg-[#F7FAFF] border-t border-[#DCE7F5] pt-16 pb-12 text-sm text-slate-500 overflow-hidden">
+        <!-- Soft organic curve wave accent on right matching screenshot -->
+        <div class="footer-wave-parallax absolute right-0 bottom-0 pointer-events-none w-[420px] h-[260px] opacity-70">
+            <svg viewBox="0 0 420 260" fill="none" class="w-full h-full text-[#E9F2FE]">
+                <path d="M0 260C140 260 210 180 270 120C330 60 380 20 420 0V260H0Z" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-[#DCE7F5]">
+                <!-- Column 1: Brand & Bio -->
+                <div class="lg:col-span-4 footer-reveal-col">
+                    <a href="/" class="flex items-center space-x-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm">
+                            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-extrabold text-[#102A5C] tracking-tight">DealBridge <span class="text-[#2563EB]">AI</span></span>
+                    </a>
+                    <h2 class="text-xs font-bold text-[#102A5C] mt-3 uppercase tracking-wider">AI-POWERED MARKETPLACE PLATFORM</h2>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-500 max-w-sm">
+                        An AI-powered marketplace platform designed to connect customers and businesses.
+                    </p>
+                    
+                    <!-- Social icons matching screenshot -->
+                    <div class="flex items-center space-x-2.5 mt-5">
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white hover:bg-[#2563EB] text-slate-600 hover:text-white border border-[#DCE7F5] flex items-center justify-center transition-all shadow-sm" aria-label="LinkedIn">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white hover:bg-[#2563EB] text-slate-600 hover:text-white border border-[#DCE7F5] flex items-center justify-center transition-all shadow-sm" aria-label="X">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white hover:bg-[#2563EB] text-slate-600 hover:text-white border border-[#DCE7F5] flex items-center justify-center transition-all shadow-sm" aria-label="Facebook">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white hover:bg-[#2563EB] text-slate-600 hover:text-white border border-[#DCE7F5] flex items-center justify-center transition-all shadow-sm" aria-label="YouTube">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="lg:col-span-2 sm:col-span-1 footer-reveal-col">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#102A5C] mb-3">Quick Links</h3>
+                    <ul class="space-y-2 text-xs font-medium">
+                        <li><a href="/" class="hover:text-[#2563EB] transition-colors">Home</a></li>
+                        <li><a href="/search-page" class="hover:text-[#2563EB] transition-colors">Products</a></li>
+                        <li><a href="/buyer/dashboard" class="hover:text-[#2563EB] transition-colors">Buyers</a></li>
+                        <li><a href="/seller/dashboard" class="hover:text-[#2563EB] transition-colors">Sellers</a></li>
+                        <li><a href="/#about" class="hover:text-[#2563EB] transition-colors">About</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div class="lg:col-span-2 sm:col-span-1 footer-reveal-col" id="resources">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#102A5C] mb-3">Resources</h3>
+                    <ul class="space-y-2 text-xs font-medium">
+                        <li><a href="/search-page" class="hover:text-[#2563EB] transition-colors">Help Center</a></li>
+                        <li><a href="/#about" class="hover:text-[#2563EB] transition-colors">Privacy Policy</a></li>
+                        <li><a href="/#about" class="hover:text-[#2563EB] transition-colors">Terms &amp; Conditions</a></li>
+                        <li><a href="/#contact" class="hover:text-[#2563EB] transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Stay Connected -->
+                <div class="lg:col-span-4 footer-reveal-col">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-[#102A5C] mb-3">Stay Connected</h3>
+                    <p class="text-xs text-slate-500 mb-3">Get updates, new features and exclusive deals.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex items-center gap-2 max-w-sm">
+                        <div class="relative flex-grow flex items-center bg-white border border-[#DCE7F5] rounded-full p-1 shadow-sm focus-within:border-[#2563EB] focus-within:ring-2 focus-within:ring-blue-100 transition">
+                            <span class="pl-3 text-slate-400">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </span>
+                            <input type="email" required placeholder="Enter your email address" class="w-full bg-transparent pl-2.5 pr-2 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none" id="newsletter-email">
+                            <button type="submit" class="w-8 h-8 rounded-full bg-[#2563EB] hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm transition" aria-label="Subscribe">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </form>
+                    <div id="newsletter-msg" class="hidden text-xs text-emerald-600 mt-2 font-medium">Subscribed successfully!</div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Row -->
+            <div class="footer-bottom-reveal mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-5 text-xs text-slate-400">
+                <div class="text-center md:text-left">
+                    <p>&copy; 2026 DealBridge AI. All rights reserved.</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-xs font-semibold tracking-wide text-slate-600 inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Developed &amp; Designed by Youza Ahsan
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Demo modal controls
+        function openDemoModal() {
+            const modal = document.getElementById('demo-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+        function closeDemoModal() {
+            const modal = document.getElementById('demo-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+        function handleDemoSubmit(e) {
+            e.preventDefault();
+            const msg = document.getElementById('demo-success');
+            if (msg) msg.classList.remove('hidden');
+            setTimeout(() => {
+                closeDemoModal();
+                if (msg) msg.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Newsletter subscription
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const msg = document.getElementById('newsletter-msg');
+            const input = document.getElementById('newsletter-email');
+            if (msg) msg.classList.remove('hidden');
+            if (input) input.value = '';
+            setTimeout(() => {
+                if (msg) msg.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Logout handler
+        async function handleLogout() {
+            try {
+                await fetch('/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script src="/static/js/dealbridge_motion.js" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

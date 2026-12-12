@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Buyer Dashboard | DealBridge AI{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">Buyer Workspace</h1>
+            <p class="text-xs text-slate-500">Track your posted requirements, seller offers, deal snapshots, and orders</p>
+        </div>
+        <a href="/buyer/create-request" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-lg shadow-sm transition">
+            + Post New Requirement
+        </a>
+    </div>
+
+    <!-- Active Requirements Section -->
+    <div class="mb-10">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4">My Posted Requirements</h2>
+        {% if requests %}
+        <div class="space-y-4">
+            {% for r in requests %}
+            <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between md:items-center gap-2 mb-2">
+                    <div>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded uppercase bg-indigo-50 text-indigo-700 mr-2">
+                            {{ r.status }}
+                        </span>
+                        <span class="font-bold text-slate-900 text-base">{{ r.title }}</span>
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        Posted on {{ r.created_at.strftime('%Y-%m-%d') }}
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 mb-3 italic">"{{ r.original_request }}"</p>
+                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-t border-slate-100 pt-3">
+                    <span>Budget: <strong class="text-slate-800">PKR {{ "{:,.2f}".format(r.max_budget) }}</strong></span>
+                    <span>Condition: <strong class="text-slate-800 capitalize">{{ r.condition }}</strong></span>
+                    <span>City: <strong class="text-slate-800">{{ r.location or 'Any' }}</strong></span>
+                    <span>Matched Products: <strong class="text-indigo-600">{{ r.matches|length }}</strong></span>
+                    <span>Offers Received: <strong class="text-indigo-600">{{ r.offers|length }}</strong></span>
+                </div>
+
+                <!-- Offers for this request if any -->
+                {% if r.offers %}
+                <div class="mt-4 bg-slate-50 p-3 rounded-lg border border-slate-200/80">
+                    <span class="text-xs font-bold text-slate-700 uppercase block mb-2">Offers from Sellers:</span>
+                    <div class="space-y-2">
+                        {% for off in r.offers %}
+                        <div class="flex items-center justify-between text-xs bg-white p-2.5 rounded border border-slate-200">
+                            <div>
+                                <span class="font-bold text-slate-900">PKR {{ "{:,.2f}".format(off.offered_price) }}</span>
+                                <span class="text-slate-500 ml-2">from Seller #{{ off.seller_id }}</span>
+                                <span class="ml-2 px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold bg-slate-100 text-slate-600">{{ off.status }}</span>
+                            </div>
+                            <a href="/offers-page/{{ off.id }}" class="font-semibold text-indigo-600 hover:text-indigo-800">
+                                Negotiate / View Offer &rarr;
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="p-8 text-center bg-white rounded-xl border border-slate-200">
+            <p class="text-xs text-slate-500 mb-2">You have not posted any product requirements yet.</p>
+            <a href="/buyer/create-request" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Post your first requirement &rarr;</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Deals & Orders Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Deal Snapshots -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4">Accepted Deals</h2>
+            {% if deals %}
+            <div class="space-y-3">
+                {% for d in deals %}
+                <div class="p-3 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-between text-xs">
+                    <div>
+                        <div class="font-bold text-slate-900">{{ d.product_title }}</div>
+                        <div class="text-slate-500">Agreed Price: PKR {{ "{:,.2f}".format(d.total_amount) }}</div>
+                    </div>
+                    <a href="/deals-page/{{ d.id }}" class="px-2.5 py-1 bg-white border border-slate-300 font-semibold text-slate-700 rounded hover:bg-slate-100">
+                        View Deal Snapshot
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-xs text-slate-400">No accepted deals yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Orders -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-4">My Orders</h2>
+            {% if orders %}
+            <div class="space-y-3">
+                {% for o in orders %}
+                <div class="p-3 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-between text-xs">
+                    <div>
+                        <div class="font-bold text-slate-900">Order #{{ o.order_number }}</div>
+                        <div class="text-slate-500">Status: <span class="font-semibold uppercase text-indigo-600">{{ o.status }}</span></div>
+                    </div>
+                    <a href="/orders-page/{{ o.id }}" class="px-2.5 py-1 bg-indigo-600 text-white font-semibold rounded hover:bg-indigo-700">
+                        Track Order
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-xs text-slate-400">No orders placed yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

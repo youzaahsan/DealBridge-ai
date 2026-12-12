@@ -1,0 +1,975 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section (Two-Column Layout matching Reference) -->
+<section id="hero-section" class="hero-cinematic-section relative pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-[#F0F6FF] via-[#F8FBFF] to-white overflow-hidden bg-mesh-radial">
+    <!-- Subtle ambient background wave/glow -->
+    <div class="hero-orb-back absolute top-0 right-0 -mr-40 -mt-40 w-[600px] h-[600px] rounded-full bg-blue-200/30 blur-3xl pointer-events-none"></div>
+    <div class="hero-orb-front absolute bottom-0 left-0 -ml-40 -mb-40 w-[500px] h-[500px] rounded-full bg-sky-100/40 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Hero Left Column: Copy & Actions -->
+            <div class="hero-copy-layer lg:col-span-6 text-left">
+                <!-- Small Eyebrow Badge -->
+                <div class="hero-copy-item inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/90 border border-blue-100 shadow-sm text-slate-700 mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                    <span>AI-Powered Global Procurement</span>
+                </div>
+
+                <!-- Main Hero Headline -->
+                <h1 class="hero-copy-item text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0F2B5B] tracking-tight leading-[1.12] mb-5">
+                    Smarter Deals.<br />
+                    Stronger Connections.
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="hero-copy-item text-base sm:text-lg text-slate-600 max-w-lg mb-8 leading-relaxed font-normal">
+                    DealBridge AI connects customers and businesses through intelligent technology for trusted transactions.
+                </p>
+
+                <!-- Dual CTA Buttons -->
+                <div class="hero-copy-item flex flex-wrap items-center gap-3.5">
+                    {% if user %}
+                    <a href="/dashboard" class="px-7 py-3.5 bg-[#102A5C] hover:bg-[#0A1C3C] text-white font-semibold text-sm rounded-full shadow-lg shadow-slate-900/20 transition-all duration-200 flex items-center gap-2 group">
+                        <span>Go to Dashboard</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-150">&rarr;</span>
+                    </a>
+                    {% else %}
+                    <a href="/register" class="px-7 py-3.5 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm rounded-full shadow-lg shadow-blue-500/25 transition-all duration-200 flex items-center gap-2 group">
+                        <span>Get Started Now</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-150">&rarr;</span>
+                    </a>
+                    {% endif %}
+                    <a href="/search-page" class="px-7 py-3.5 bg-white hover:bg-slate-50 text-[#0F2B5B] font-semibold text-sm rounded-full border border-slate-200 shadow-sm hover:shadow transition-all duration-200">
+                        Explore Marketplace
+                    </a>
+                </div>
+
+                <!-- Trust Micro-Badges -->
+                <div class="hero-copy-item mt-10 pt-6 border-t border-slate-200/60 flex items-center gap-6 text-xs text-slate-500 font-medium">
+                    <div class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <span>Verified Suppliers</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#2563EB] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        <span>Escrow Protected Deals</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Column: 3D Isometric Visual & Floating Search -->
+            <div class="lg:col-span-6 relative">
+                <div class="hero-3d-stage relative mx-auto max-w-lg lg:max-w-none">
+                    <!-- Main 3D Isometric Visual Asset -->
+                    <div class="hero-3d-card relative rounded-3xl">
+                        <!-- Clipped Illustration & Atmospheric Lighting Planes -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-900/10 border border-white/80 bg-white/40 backdrop-blur-sm">
+                            <div class="hero-image-depth">
+                                <img 
+                                    src="/static/images/hero_procurement_visual.png" 
+                                    alt="DealBridge AI Procurement Network Visual" 
+                                    class="w-full h-auto object-cover rounded-3xl transform hover:scale-[1.01] transition-transform duration-500"
+                                />
+                            </div>
+
+                            <!-- Restrained Circuit Connection Lighting Overlay -->
+                            <svg class="hero-circuit-overlay" viewBox="0 0 400 260" fill="none" aria-hidden="true">
+                                <defs>
+                                    <filter id="hero-circuit-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                        <feMerge>
+                                            <feMergeNode in="blur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <g filter="url(#hero-circuit-glow)">
+                                    <path class="hero-circuit-trace" d="M58 148 L128 112 L198 146 L264 114 L322 142" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+                                    <path class="hero-circuit-trace" d="M98 182 L168 148 L234 180 L306 144" stroke="#7DD3FC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+                                    <path class="hero-circuit-trace-warm" d="M124 94 L196 128 L266 96" stroke="#FB923C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+                                    <circle class="hero-circuit-node" cx="198" cy="146" r="3.5" fill="#7DD3FC"/>
+                                    <circle class="hero-circuit-node" cx="128" cy="112" r="2.8" fill="#FB923C"/>
+                                    <circle class="hero-circuit-node" cx="264" cy="114" r="2.8" fill="#38BDF8"/>
+                                    <circle class="hero-circuit-node" cx="168" cy="148" r="2.5" fill="#38BDF8"/>
+                                </g>
+                            </svg>
+
+                            <!-- Security Shield & Handshake Volumetric Depth Aura -->
+                            <div class="hero-shield-depth" aria-hidden="true"></div>
+
+                            <!-- Smartphone Specular Glass Sheen & Depth Highlight -->
+                            <div class="hero-phone-depth" aria-hidden="true"></div>
+                        </div>
+                        
+                        <!-- Floating Glassmorphism Badge: Top Right -->
+                        <div class="hero-hud-phone absolute top-4 right-4 z-20 glass-panel px-3.5 py-1.5 rounded-full shadow-lg border border-white/80 flex items-center gap-2 animate-float">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold text-[#0F2B5B]">AI Matching Active</span>
+                        </div>
+
+                        <!-- Floating Glassmorphism Badge: Top Left -->
+                        <div class="hero-hud-shield hidden sm:flex absolute top-4 left-4 z-20 glass-panel px-3 py-1.5 rounded-2xl shadow-md border border-white/80 items-center gap-2 animate-float-reverse">
+                            <div class="w-6 h-6 rounded-lg bg-blue-100 text-[#2563EB] flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-700">Deal Secured</span>
+                        </div>
+
+                        <!-- Floating Functional Search Bar -->
+                        <div class="hero-search-wrapper absolute bottom-4 sm:bottom-6 lg:bottom-7 left-1/2 -translate-x-1/2 w-[92%] sm:w-[88%] md:w-[86%] z-20">
+                            <div class="hero-search-depth">
+                                <form id="hero-search-form" action="/search-page" method="GET" class="hero-search-form" role="search" aria-label="Marketplace product search" novalidate>
+                                    <span class="hero-search-icon" aria-hidden="true">
+                                        <svg class="w-4 h-4 sm:w-[17px] sm:h-[17px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="hero-search-input"
+                                        type="text"
+                                        name="q"
+                                        maxlength="200"
+                                        placeholder="Describe the product you're looking for..."
+                                        aria-label="Describe the product you're looking for"
+                                        autocomplete="off"
+                                        class="hero-search-input"
+                                        required
+                                    />
+                                    <button
+                                        id="hero-search-submit"
+                                        type="submit"
+                                        class="hero-search-btn"
+                                        aria-label="Search products"
+                                    >
+                                        <svg id="hero-search-arrow" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                        <svg id="hero-search-spinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                        </svg>
+                                    </button>
+                                </form>
+                                <p id="hero-search-error" class="hero-search-feedback hidden" role="alert" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="hero-transition-bridge" aria-hidden="true"></div>
+</section>
+
+<!-- Feature Cards Row (4 Connected Cards matching Screenshot) -->
+<section id="feature-cards-section" class="feature-cards-section py-8 lg:py-12 bg-white relative z-20 -mt-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
+            
+            <!-- Card 1: AI-Powered Matching -->
+            <div class="relative group feature-card-depth">
+                <div class="bg-white rounded-[26px] p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover-lift transition-all duration-200 flex flex-col items-center text-center">
+                    <div class="feature-card-icon w-12 h-12 rounded-full bg-sky-50 text-[#2563EB] flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-[#0F2B5B] text-base mb-1.5">AI-Powered Matching</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Get personalized recommendations and smarter deals.
+                    </p>
+                </div>
+                <!-- Connector Arrow (Desktop) -->
+                <div class="feature-connector-arrow hidden lg:flex absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-[#2563EB] text-white items-center justify-center shadow-md z-30 pointer-events-none">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 2: Secure Transactions -->
+            <div class="relative group feature-card-depth">
+                <div class="bg-white rounded-[26px] p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover-lift transition-all duration-200 flex flex-col items-center text-center">
+                    <div class="feature-card-icon w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-[#0F2B5B] text-base mb-1.5">Secure Transactions</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Safe, reliable and trusted escrow protection.
+                    </p>
+                </div>
+                <!-- Connector Arrow (Desktop) -->
+                <div class="feature-connector-arrow hidden lg:flex absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-[#2563EB] text-white items-center justify-center shadow-md z-30 pointer-events-none">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 3: Connect & Grow -->
+            <div class="relative group feature-card-depth">
+                <div class="bg-white rounded-[26px] p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover-lift transition-all duration-200 flex flex-col items-center text-center">
+                    <div class="feature-card-icon w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-[#0F2B5B] text-base mb-1.5">Connect &amp; Grow</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Build relationships with trusted businesses.
+                    </p>
+                </div>
+                <!-- Connector Arrow (Desktop) -->
+                <div class="feature-connector-arrow hidden lg:flex absolute top-1/2 -right-3.5 -translate-y-1/2 w-7 h-7 rounded-full bg-[#2563EB] text-white items-center justify-center shadow-md z-30 pointer-events-none">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 4: Fast & Easy -->
+            <div class="relative group feature-card-depth">
+                <div class="bg-white rounded-[26px] p-6 border border-slate-200/80 shadow-sm hover:shadow-md hover-lift transition-all duration-200 flex flex-col items-center text-center">
+                    <div class="feature-card-icon w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-[#0F2B5B] text-base mb-1.5">Fast &amp; Easy</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Simple process with a seamless experience.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================================
+     CINEMATIC PINNED STORYTELLING STAGE (Scenes 2, 3 & 4)
+     ============================================================== -->
+<section id="cinema-story-stage" class="cinema-story-stage" aria-label="DealBridge AI Marketplace Experience">
+    <div class="cinema-bg-grid" aria-hidden="true"></div>
+
+    <div class="cinema-stage-viewport">
+        <!-- BEAT 1 / SCENE 2: PRODUCT DISCOVERY -->
+        <div class="cinema-beat cinema-beat-1" data-beat="0">
+            <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-blue-500/20 text-blue-200 border border-blue-400/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    <span>01 &middot; Product Discovery</span>
+                </div>
+                <h2 class="cinema-beat-title text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.05] text-white">
+                    SMARTER DISCOVERY.<br />
+                    <span class="text-sky-400">VERIFIED SUPPLY.</span>
+                </h2>
+                <p class="cinema-beat-copy text-sm sm:text-base text-blue-100/80 max-w-lg leading-relaxed">
+                    Explore live inventory across smartphones, enterprise workstations, gaming hardware, and industrial equipment—indexed by brand, condition, warranty, and city.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="/search-page" class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 transition-colors inline-flex items-center gap-2">
+                        <span>Explore Marketplace</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <a href="/buyer/create-request" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/20 transition-colors">
+                        Post Buyer Request
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3D Discovery Card Deck -->
+            <div class="cinema-3d-frame">
+                <div class="cinema-3d-card cinema-discovery-deck space-y-3">
+                    {% if products %}
+                        {% for prod in products[:3] %}
+                        <a href="/products-page/{{ prod.id }}" class="cinema-deck-card block p-4 rounded-2xl bg-[#0F2B5B]/85 border border-blue-300/20 shadow-xl backdrop-blur-md hover:border-sky-400/50 transition-colors">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-14 h-14 rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                                        {% if prod.images and prod.images|length > 0 %}
+                                        <img src="{{ prod.images[0].image_url }}" alt="{{ prod.title }}" loading="lazy" class="w-full h-full object-cover" onerror="var fb=this.nextElementSibling;if(fb){fb.classList.remove('hidden');}this.remove();">
+                                        {% endif %}
+                                        <span class="{% if prod.images and prod.images|length > 0 %}hidden{% endif %} text-sky-300 text-xs font-extrabold">{{ prod.brand[:2]|upper if prod.brand else 'DB' }}</span>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">{{ prod.category.name if prod.category else 'Marketplace' }} &bull; {{ prod.condition }}</span>
+                                        <h3 class="text-sm font-bold text-white truncate">{{ prod.title }}</h3>
+                                        <p class="text-[11px] text-blue-200/70">{{ prod.location or 'Nationwide' }} &bull; {{ prod.stock }} units in stock</p>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <div class="text-sm font-extrabold text-white">PKR {{ "{:,.0f}".format(prod.price) }}</div>
+                                    <span class="text-[10px] text-emerald-300 font-semibold">View &rarr;</span>
+                                </div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    {% else %}
+                        <div class="cinema-deck-card p-5 rounded-2xl bg-[#0F2B5B]/85 border border-blue-300/20">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Indexed Search Engine</span>
+                            <h3 class="text-base font-bold text-white mt-1">Database-Backed Multi-Filter Discovery</h3>
+                            <p class="text-xs text-blue-100/75 mt-1">Filter by category, price range, condition, brand, and verified seller stock in real time.</p>
+                        </div>
+                        <div class="cinema-deck-card p-5 rounded-2xl bg-[#0F2B5B]/85 border border-blue-300/20">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Private Price Protection</span>
+                            <h3 class="text-base font-bold text-white mt-1">Confidential Seller Floors</h3>
+                            <p class="text-xs text-blue-100/75 mt-1">Minimum acceptable negotiation floors stay strictly isolated server-side.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- BEAT 2 / SCENE 3: AI MATCHING ENGINE -->
+        <div class="cinema-beat cinema-beat-2" data-beat="1">
+            <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-sky-500/20 text-sky-200 border border-sky-400/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>02 &middot; AI Matching Engine</span>
+                </div>
+                <h2 class="cinema-beat-title text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.05] text-white">
+                    INTENT TO MATCH.<br />
+                    <span class="text-sky-400">DETERMINISTIC SCORE.</span>
+                </h2>
+                <p class="cinema-beat-copy text-sm sm:text-base text-blue-100/80 max-w-lg leading-relaxed">
+                    Natural-language buyer requirements are parsed into structured specifications and scored deterministically across relevance (35%), price (25%), seller trust (15%), condition, location, and stock.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="/buyer/create-request" class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 transition-colors inline-flex items-center gap-2">
+                        <span>Create Buyer Request</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Animated Requirement -> Connecting Beams -> Ranked Sellers -->
+            <div class="cinema-3d-frame">
+                <div class="cinema-3d-card relative p-5 sm:p-6 rounded-3xl bg-[#0B224A]/90 border border-blue-300/20 shadow-2xl">
+                    <!-- Structured Requirement Node -->
+                    <div class="cinema-req-node p-4 rounded-2xl bg-[#102A5C] border border-sky-400/40 shadow-md">
+                        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">
+                            <span>Structured Buyer Requirement</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200">AI Parsed</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-semibold text-white">
+                            &ldquo;Need flagship 256GB smartphone, new sealed, Karachi delivery&rdquo;
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-2.5 text-[10px] font-semibold">
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-blue-100">Relevance 35%</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-blue-100">Price 25%</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-blue-100">Trust 15%</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 text-blue-100">Location 10%</span>
+                        </div>
+                    </div>
+
+                    <!-- Animated Connecting SVG Beams -->
+                    <svg class="w-full h-14 overflow-visible" viewBox="0 0 360 56" fill="none" aria-hidden="true">
+                        <path class="cinema-match-beam" d="M180 0 C180 28, 60 20, 60 56" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                        <path class="cinema-match-beam" d="M180 0 L180 56" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="cinema-match-beam" d="M180 0 C180 28, 300 20, 300 56" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Ranked Seller Match Nodes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="cinema-seller-node p-3.5 rounded-xl bg-white/10 border border-white/15">
+                            <div class="text-[10px] font-bold uppercase text-emerald-300">Rank #1 Match</div>
+                            <div class="text-xs font-bold text-white mt-0.5">Exact Spec &amp; City</div>
+                            <div class="text-[11px] text-blue-200/80 mt-1">In-stock &bull; Verified</div>
+                        </div>
+                        <div class="cinema-seller-node p-3.5 rounded-xl bg-white/10 border border-white/15">
+                            <div class="text-[10px] font-bold uppercase text-sky-300">Rank #2 Match</div>
+                            <div class="text-xs font-bold text-white mt-0.5">Competitive Price</div>
+                            <div class="text-[11px] text-blue-200/80 mt-1">Express Courier</div>
+                        </div>
+                        <div class="cinema-seller-node p-3.5 rounded-xl bg-white/10 border border-white/15">
+                            <div class="text-[10px] font-bold uppercase text-blue-300">Rank #3 Match</div>
+                            <div class="text-xs font-bold text-white mt-0.5">Warranty Covered</div>
+                            <div class="text-[11px] text-blue-200/80 mt-1">Negotiable Offer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEAT 3 / SCENE 4: OFFERS, NEGOTIATION & EDITORIAL MANIFESTO -->
+        <div class="cinema-beat cinema-beat-3" data-beat="2">
+            <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>03 &middot; Offers &amp; Deal Snapshots</span>
+                </div>
+                <h2 class="cinema-beat-title text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight leading-[1.06] text-white">
+                    We don&rsquo;t just list products.<br />
+                    <span class="text-sky-400">We bridge trusted deals.</span>
+                </h2>
+                <p class="cinema-beat-copy text-sm sm:text-base text-blue-100/80 max-w-lg leading-relaxed">
+                    Sellers compete with live offers. Buyers counter with immutable revision history. Once accepted, DealBridge locks pricing, inventory, and 3% commission into an auditable snapshot.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="/search-page" class="px-6 py-3 rounded-full bg-white text-[#0F2B5B] hover:bg-blue-50 text-xs sm:text-sm font-bold shadow-lg transition-colors inline-flex items-center gap-2">
+                        <span>Browse Live Listings</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Horizontal + Vertical Offer & Deal Snapshot Cards -->
+            <div class="cinema-3d-frame">
+                <div class="cinema-3d-card space-y-3.5">
+                    <div class="cinema-offer-left p-4 rounded-2xl bg-[#0F2B5B]/90 border border-blue-300/25 shadow-xl flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Seller Competing Offer</span>
+                            <h3 class="text-sm font-bold text-white mt-0.5">Offer Submitted &bull; Insured Delivery</h3>
+                            <p class="text-[11px] text-blue-200/75">Immutable offer history preserved on every revision</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/25 text-sky-200 text-xs font-bold shrink-0">Active Offer</span>
+                    </div>
+
+                    <div class="cinema-offer-right p-4 rounded-2xl bg-[#102A5C]/95 border border-amber-300/30 shadow-xl flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Buyer Counter &amp; Negotiation</span>
+                            <h3 class="text-sm font-bold text-white mt-0.5">Direct Counter-Offer Thread</h3>
+                            <p class="text-[11px] text-blue-200/75">Human-approved terms only—AI never alters financial records</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold shrink-0">Countered</span>
+                    </div>
+
+                    <div class="cinema-deal-snapshot p-4 rounded-2xl bg-emerald-950/60 border border-emerald-400/40 shadow-xl flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Offer Accepted &rarr; Deal Snapshot</span>
+                            <h3 class="text-sm font-bold text-white mt-0.5">Frozen Price &bull; Row-Locked Stock &bull; 3% Commission</h3>
+                            <p class="text-[11px] text-emerald-100/75">Historical deal prices stay immutable even if catalog prices change</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 text-xs font-bold shrink-0">Deal Locked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reference-Inspired Corner Scroll Telemetry & Chapter Pills -->
+        <div class="cinema-stage-hud">
+            <div class="cinema-telemetry">
+                <span id="cinema-telemetry-count" class="cinema-telemetry-count">01</span>
+                <span id="cinema-telemetry-label" class="cinema-telemetry-label">/ 03 &middot; Product Discovery</span>
+            </div>
+            <div class="cinema-chapter-dots">
+                <span class="cinema-chapter-pill is-active" data-pill="0">01 Discovery</span>
+                <span class="cinema-chapter-pill" data-pill="1">02 AI Match</span>
+                <span class="cinema-chapter-pill" data-pill="2">03 Negotiate</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================================
+     PINNED SPLIT-SCREEN MARKETPLACE SPOTLIGHT (00:09 - 00:12 Pattern)
+     ============================================================== -->
+<section id="cinema-split-showcase" class="cinema-split-stage" aria-label="Featured Marketplace Spotlight">
+    <div class="cinema-split-viewport">
+        <!-- Left Column: Editorial Product Titles & Functional Links -->
+        <div class="cinema-split-copy-stack">
+            {% set spotlight_products = products[:4] if products else [] %}
+            {% if spotlight_products %}
+                {% for prod in spotlight_products %}
+                <div class="cinema-split-copy" data-slide="{{ loop.index0 }}">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sky-400 mb-2 block">
+                        0{{ loop.index }} / 0{{ spotlight_products|length }} &bull; {{ prod.category.name if prod.category else 'Marketplace' }}
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">
+                        {{ prod.title }}
+                    </h2>
+                    <p class="text-sm text-blue-100/75 leading-relaxed mb-4 line-clamp-2 max-w-md">
+                        {{ prod.description }}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-blue-200 mb-6">
+                        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white font-bold">PKR {{ "{:,.0f}".format(prod.price) }}</span>
+                        <span class="uppercase">{{ prod.condition }}</span>
+                        <span>&bull; {{ prod.location or 'Nationwide' }}</span>
+                        <span>&bull; {{ prod.stock }} in stock</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="/products-page/{{ prod.id }}" class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/30 transition-colors inline-flex items-center gap-2">
+                            <span>View Product Details</span>
+                            <span>&rarr;</span>
+                        </a>
+                        <a href="/buyer/create-request?q={{ prod.title }}" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/20 transition-colors">
+                            Request Competing Offers
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="cinema-split-copy" data-slide="0">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sky-400 mb-2 block">01 / 02 &bull; Live Catalog</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">Verified Marketplace Catalog</h2>
+                    <p class="text-sm text-blue-100/75 leading-relaxed mb-6 max-w-md">Browse real-time product inventory from verified businesses across every category.</p>
+                    <a href="/search-page" class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 w-fit">Explore Marketplace &rarr;</a>
+                </div>
+                <div class="cinema-split-copy" data-slide="1">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sky-400 mb-2 block">02 / 02 &bull; Smart RFQ</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">Direct Seller Competition</h2>
+                    <p class="text-sm text-blue-100/75 leading-relaxed mb-6 max-w-md">Let sellers compete on price, warranty, and delivery through structured buyer requests.</p>
+                    <a href="/buyer/create-request" class="px-6 py-3 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 w-fit">Post Requirement &rarr;</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column: Framed Product Visual Stage -->
+        <div class="cinema-split-media-stack">
+            {% if spotlight_products %}
+                {% for prod in spotlight_products %}
+                <div class="cinema-split-media" data-media="{{ loop.index0 }}">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#0F2B5B] via-[#0A1C3C] to-[#08132B]">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-sky-300 font-extrabold text-xl mb-4">
+                            {{ prod.brand[:2]|upper if prod.brand else 'DB' }}
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">{{ prod.category.name if prod.category else 'DealBridge Listing' }}</span>
+                        <p class="text-lg font-bold text-white mt-2 max-w-xs">{{ prod.title }}</p>
+                        <p class="text-sm font-extrabold text-emerald-300 mt-2">PKR {{ "{:,.0f}".format(prod.price) }}</p>
+                    </div>
+                    {% if prod.images and prod.images|length > 0 %}
+                    <img
+                        src="{{ prod.images[0].image_url }}"
+                        alt="{{ prod.title }}"
+                        loading="lazy"
+                        class="relative z-10 w-full h-full object-cover"
+                        onerror="this.remove();"
+                    />
+                    {% endif %}
+                    <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#06122A]/85 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-5 right-5 z-20 flex items-center justify-between text-xs text-blue-100 pointer-events-none">
+                        <span class="font-bold">{{ prod.seller.profile.full_name if prod.seller and prod.seller.profile else 'Verified Seller' }}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white font-semibold">Escrow Eligible</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="cinema-split-media" data-media="0">
+                    <img src="/static/images/hero_procurement_visual.png" alt="DealBridge AI Marketplace" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <div class="cinema-split-media" data-media="1">
+                    <img src="/static/images/hero_procurement_visual.png" alt="DealBridge AI Seller Network" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="cinema-split-hud" aria-hidden="true">
+            {% set dot_count = spotlight_products|length if spotlight_products else 2 %}
+            {% for _ in range(dot_count) %}
+            <span class="cinema-split-dot {% if loop.first %}is-active{% endif %}" data-split-dot="{{ loop.index0 }}"></span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Natural Language RFQ & AI Requirement Section -->
+<section class="py-12 bg-[#F8FBFF] border-y border-slate-100" id="ai-requirement">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="reveal-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100/80 text-[#2563EB] mb-3">
+            <span class="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse"></span>
+            Smart AI Request Engine
+        </span>
+        <h2 class="reveal-heading text-2xl sm:text-3xl font-extrabold text-[#0F2B5B] tracking-tight">
+            Can't find what you need? Let verified sellers find you.
+        </h2>
+        <p class="reveal-copy mt-2 text-sm text-slate-600 max-w-xl mx-auto">
+            State your procurement need in natural language. Our AI engine extracts specifications, matches registered inventory, and facilitates direct offers.
+        </p>
+
+        <!-- Search / RFQ Box -->
+        <div class="reveal-rfq-box mt-6 bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl shadow-blue-900/5 border border-slate-200/80 text-left">
+            <form action="/buyer/create-request" method="GET">
+                <label for="prompt-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1 ml-1.5">
+                    Describe your product requirement:
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input
+                        type="text"
+                        name="q"
+                        id="prompt-input"
+                        placeholder="e.g. I need an iPhone 15 Pro, 256GB, new sealed box pack, budget 340k in Karachi..."
+                        class="flex-grow px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] text-sm text-slate-800 placeholder-slate-400"
+                        required
+                    />
+                    <button
+                        type="submit"
+                        class="px-6 py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2 whitespace-nowrap"
+                    >
+                        <span>Analyze &amp; Match</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Categories Section (Matches test assertion: Explore Popular Categories) -->
+<section id="popular-categories" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 gap-3">
+        <div>
+            <h2 class="reveal-heading text-2xl font-extrabold text-[#0F2B5B] tracking-tight">Explore Popular Categories</h2>
+            <p class="reveal-copy text-xs sm:text-sm text-slate-500 mt-1">Discover verified equipment, electronics, and wholesale marketplace goods</p>
+        </div>
+        <a href="/search-page" class="reveal-cta text-xs sm:text-sm font-bold text-[#2563EB] hover:text-blue-800 flex items-center gap-1 group">
+            <span>View all categories</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+        </a>
+    </div>
+
+    <div class="categories-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-5">
+        {% for cat in categories %}
+        <a href="/search-page?category_id={{ cat.id }}" class="category-reveal-card p-5 bg-white rounded-2xl border border-slate-200/80 hover:border-[#2563EB]/60 hover:shadow-lg shadow-sm hover-lift transition-colors duration-200 group flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-50/80 group-hover:bg-[#2563EB] text-[#2563EB] group-hover:text-white flex items-center justify-center transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                    </svg>
+                </div>
+                <span class="text-slate-300 group-hover:text-[#2563EB] transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </span>
+            </div>
+            <div>
+                <h3 class="font-bold text-[#0F2B5B] text-sm group-hover:text-[#2563EB] transition-colors">{{ cat.name }}</h3>
+                <div class="flex items-center justify-between mt-1 gap-1">
+                    <p class="text-[11px] text-slate-500 line-clamp-1">{{ cat.description }}</p>
+                    <span class="cat-item-count text-[10px] font-bold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded-full shrink-0" data-count="{{ category_counts.get(cat.id, 0) }}" data-suffix-singular="item" data-suffix-plural="items">
+                        {{ category_counts.get(cat.id, 0) }} {{ 'item' if category_counts.get(cat.id, 0) == 1 else 'items' }}
+                    </span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Featured Marketplace Deals — Elegant 3-Column Feature Panel -->
+<section class="py-14 bg-gradient-to-b from-[#F8FBFF] to-white border-t border-slate-200/70" id="featured-deals">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 gap-3">
+            <div>
+                <div class="reveal-badge inline-flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="text-xs font-bold text-[#2563EB] uppercase tracking-widest">Live Marketplace</span>
+                </div>
+                <h2 class="reveal-heading text-2xl sm:text-3xl font-extrabold text-[#0F2B5B] tracking-tight">Featured Marketplace Deals</h2>
+                <p class="reveal-copy text-sm text-slate-500 mt-1.5 max-w-lg leading-relaxed">
+                    Discover smarter ways to find deals, compare offers, and connect with marketplace sellers.
+                </p>
+            </div>
+            <a href="/search-page" class="reveal-cta text-xs sm:text-sm font-bold text-[#2563EB] hover:text-blue-800 flex items-center gap-1.5 group shrink-0 self-start sm:self-auto">
+                <span>Explore full catalog</span>
+                <span class="group-hover:translate-x-0.5 transition-transform duration-150">&rarr;</span>
+            </a>
+        </div>
+
+        <!-- Wide Feature Panel -->
+        <div class="featured-deals-panel bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+
+                <!-- Column 1: AI Matching -->
+                <div class="featured-col-reveal flex flex-col items-center text-center px-8 py-12 group hover:bg-blue-50/30 transition-colors duration-200">
+                    <!-- Icon -->
+                    <div class="featured-icon-parallax w-16 h-16 rounded-2xl bg-violet-50 flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-8 h-8 text-violet-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1M4.22 4.22l.77.77m13.02 13.02l.77.77M1 12h1m20 0h1M4.22 19.78l.77-.77M18.99 4.99l.77-.77"/>
+                        </svg>
+                    </div>
+                    <!-- Label -->
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-violet-400 mb-1.5">AI Matching</span>
+                    <!-- Title -->
+                    <h3 class="text-base font-bold text-[#0F2B5B] mb-2">Smart product and seller matching</h3>
+                    <!-- Description -->
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-[220px]">
+                        Our AI engine instantly connects your requirements with the most relevant verified sellers.
+                    </p>
+                </div>
+
+                <!-- Column 2: Better Prices -->
+                <div class="featured-col-reveal flex flex-col items-center text-center px-8 py-12 group hover:bg-emerald-50/30 transition-colors duration-200">
+                    <!-- Icon -->
+                    <div class="featured-icon-parallax w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <!-- Label -->
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400 mb-1.5">Better Prices</span>
+                    <!-- Title -->
+                    <h3 class="text-base font-bold text-[#0F2B5B] mb-2">Compare opportunities and discover better deals</h3>
+                    <!-- Description -->
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-[220px]">
+                        Receive competitive offers from multiple sellers and negotiate to get the best value.
+                    </p>
+                </div>
+
+                <!-- Column 3: Trusted Sellers -->
+                <div class="featured-col-reveal flex flex-col items-center text-center px-8 py-12 group hover:bg-sky-50/30 transition-colors duration-200">
+                    <!-- Icon -->
+                    <div class="featured-icon-parallax w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center mb-5 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                        <svg class="w-8 h-8 text-sky-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <!-- Label -->
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-400 mb-1.5">Trusted Sellers</span>
+                    <!-- Title -->
+                    <h3 class="text-base font-bold text-[#0F2B5B] mb-2">Connect with marketplace sellers</h3>
+                    <!-- Description -->
+                    <p class="text-sm text-slate-500 leading-relaxed max-w-[220px]">
+                        Every seller on DealBridge AI is verified. Browse with confidence and transact securely.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Panel Footer CTA -->
+            <div class="featured-panel-footer border-t border-slate-100 bg-slate-50/60 px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-slate-500 font-medium">
+                    Browse the full marketplace to see all available products and live listings.
+                </p>
+                <a href="/search-page" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-500/20 transition-all duration-200 group whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <span>Browse Marketplace</span>
+                    <span class="group-hover:translate-x-0.5 transition-transform duration-150">&rarr;</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Trust / Value Section (Section 10) -->
+<section class="py-16 bg-[#0F2B5B] text-white relative overflow-hidden" id="trust">
+    <div class="trust-bg-parallax absolute inset-0 bg-[radial-gradient(#2563EB_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <span class="reveal-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-blue-200 mb-3 backdrop-blur-sm">
+                Built for Enterprise Reliability
+            </span>
+            <h2 class="reveal-heading text-3xl sm:text-4xl font-extrabold tracking-tight">
+                Trusted Marketplace Infrastructure
+            </h2>
+            <p class="reveal-copy mt-3 text-sm text-blue-100/80 leading-relaxed">
+                Smarter technology for transparent, deterministic deals. Designed from the ground up for high-value business procurement.
+            </p>
+        </div>
+
+        <div class="trust-cards-grid grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div class="trust-card bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors duration-200">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="font-bold text-white text-base mb-2">100% Verified Sellers</h3>
+                <p class="text-xs text-blue-100/70 leading-relaxed">
+                    Every supplier undergoes strict business verification, KYC, and quality audits before bidding on buyer requests.
+                </p>
+            </div>
+
+            <div class="trust-card bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors duration-200">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </div>
+                <h3 class="font-bold text-white text-base mb-2">Immutable Deal Snapshots</h3>
+                <p class="text-xs text-blue-100/70 leading-relaxed">
+                    Once terms are agreed, pricing and specifications are permanently locked in cryptographic deal snapshots to prevent bait-and-switch.
+                </p>
+            </div>
+
+            <div class="trust-card bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm hover:bg-white/10 transition-colors duration-200">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-4">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="font-bold text-white text-base mb-2">Deterministic AI Matching</h3>
+                <p class="text-xs text-blue-100/70 leading-relaxed">
+                    Multilingual NLP processes raw buyer prompts into structured attributes with weighted relevance scoring.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Transaction Lifecycle Workflow Section -->
+<section class="py-14 bg-white border-b border-slate-100" id="how-it-works">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h2 class="reveal-badge text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2">Procurement Workflow</h2>
+            <h3 class="reveal-heading text-2xl sm:text-3xl font-extrabold text-[#0F2B5B]">The DealBridge Transaction Lifecycle</h3>
+            <p class="reveal-copy text-xs sm:text-sm text-slate-500 mt-2">From raw specification to final inspected delivery in six automated steps</p>
+        </div>
+
+        <div class="lifecycle-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 text-center">
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">1</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">State Need</div>
+                <p class="text-[11px] text-slate-500 mt-1">Natural text or Urdu</p>
+            </div>
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">2</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">Structure Data</div>
+                <p class="text-[11px] text-slate-500 mt-1">AI parameter parse</p>
+            </div>
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">3</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">Match &amp; Score</div>
+                <p class="text-[11px] text-slate-500 mt-1">Weighted scoring</p>
+            </div>
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">4</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">Negotiate</div>
+                <p class="text-[11px] text-slate-500 mt-1">Direct seller counter</p>
+            </div>
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">5</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">Deal Snapshot</div>
+                <p class="text-[11px] text-slate-500 mt-1">Frozen pricing &amp; terms</p>
+            </div>
+            <div class="lifecycle-step-card p-4 rounded-2xl bg-[#F8FBFF] border border-slate-200/80 hover-lift">
+                <div class="lifecycle-step-num w-8 h-8 mx-auto rounded-full bg-blue-100 text-[#2563EB] font-bold flex items-center justify-center text-xs mb-2.5">6</div>
+                <div class="font-bold text-xs text-[#0F2B5B]">Delivery</div>
+                <p class="text-[11px] text-slate-500 mt-1">Inventory lock &amp; escrow</p>
+            </div>
+        </div>
+
+        <!-- SCENE 5: Deal Confirmation & 3% Commission Snapshot Bar -->
+        <div class="commission-snapshot-bar mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0F2B5B] to-[#1A3F7A] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg shadow-blue-900/10">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Scene 05 &bull; Financial Integrity &amp; Commission</span>
+                <h4 class="text-base sm:text-lg font-extrabold mt-1">Immutable Deal Snapshot &amp; Transparent 3% Commission</h4>
+                <p class="text-xs text-blue-100/80 mt-1 max-w-2xl">
+                    Every accepted offer locks unit price, quantity, delivery terms, and Decimal-precision 3% platform commission at order creation—preventing overselling and historical price drift.
+                </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-center">
+                    <div class="text-lg font-extrabold text-sky-300">3%</div>
+                    <div class="text-[10px] uppercase tracking-wider text-blue-100/75">Platform Fee</div>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-center">
+                    <div class="text-lg font-extrabold text-emerald-300">100%</div>
+                    <div class="text-[10px] uppercase tracking-wider text-blue-100/75">Row-Locked Stock</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCENE 6: DRAMATIC FINAL CTA -->
+<section id="cinema-final-cta" class="cinema-final-cta py-20 lg:py-28 border-t border-blue-900/40">
+    <div class="cinema-final-glow" aria-hidden="true"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="final-cta-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-blue-500/20 text-sky-300 border border-blue-400/30 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            DealBridge AI Marketplace
+        </span>
+        <h2 class="final-cta-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white mb-5">
+            Ready for Smarter Deals?
+        </h2>
+        <p class="final-cta-copy text-sm sm:text-base text-blue-100/80 max-w-2xl mx-auto mb-9 leading-relaxed">
+            Post a natural-language buyer requirement, receive competing offers from verified sellers, negotiate transparently, and transact with locked deal snapshots.
+        </p>
+        <div class="final-cta-actions flex flex-wrap items-center justify-center gap-3.5">
+            {% if user %}
+            <a href="/dashboard" class="px-8 py-4 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white font-bold text-sm shadow-xl shadow-blue-600/30 transition-colors inline-flex items-center gap-2">
+                <span>Go to Dashboard</span>
+                <span>&rarr;</span>
+            </a>
+            {% else %}
+            <a href="/register" class="px-8 py-4 rounded-full bg-[#2563EB] hover:bg-blue-600 text-white font-bold text-sm shadow-xl shadow-blue-600/30 transition-colors inline-flex items-center gap-2">
+                <span>Get Started Now</span>
+                <span>&rarr;</span>
+            </a>
+            {% endif %}
+            <a href="/search-page" class="px-7 py-4 rounded-full bg-white text-[#0F2B5B] hover:bg-blue-50 font-bold text-sm shadow-lg transition-colors">
+                Explore Marketplace
+            </a>
+            <a href="/buyer/create-request" class="px-7 py-4 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-colors">
+                Post Buyer Requirement
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        const form = document.getElementById('hero-search-form');
+        const input = document.getElementById('hero-search-input');
+        const submitBtn = document.getElementById('hero-search-submit');
+        const arrowIcon = document.getElementById('hero-search-arrow');
+        const spinnerIcon = document.getElementById('hero-search-spinner');
+        const errorEl = document.getElementById('hero-search-error');
+
+        if (!form || !input || !submitBtn) return;
+
+        function clearError() {
+            form.classList.remove('is-invalid');
+            input.removeAttribute('aria-invalid');
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+        }
+
+        function showError(message) {
+            form.classList.add('is-invalid');
+            input.setAttribute('aria-invalid', 'true');
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            submitBtn.classList.toggle('is-loading', isLoading);
+            submitBtn.setAttribute('aria-busy', isLoading ? 'true' : 'false');
+            input.readOnly = isLoading;
+            if (arrowIcon) arrowIcon.classList.toggle('hidden', isLoading);
+            if (spinnerIcon) spinnerIcon.classList.toggle('hidden', !isLoading);
+        }
+
+        input.addEventListener('input', clearError);
+
+        form.addEventListener('submit', function (event) {
+            if (submitBtn.disabled) {
+                event.preventDefault();
+                return;
+            }
+
+            const query = input.value.trim();
+            if (!query) {
+                event.preventDefault();
+                showError('Please enter a product name, category, or requirement.');
+                input.focus();
+                return;
+            }
+
+            if (query.length > 200) {
+                event.preventDefault();
+                showError('Search query must be 200 characters or fewer.');
+                input.focus();
+                return;
+            }
+
+            input.value = query;
+            clearError();
+            setLoading(true);
+        });
+
+        window.addEventListener('pageshow', function () {
+            setLoading(false);
+            clearError();
+        });
+    })();
+</script>
+{% endblock %}
